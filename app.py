@@ -17,7 +17,7 @@ from nltk.stem import WordNetLemmatizer
 # ==========================================
 
 st.set_page_config(
-    page_title="Fake News Detection",
+    page_title="Fake News Detection - GRU",
     page_icon="📰",
     layout="wide"
 )
@@ -52,7 +52,6 @@ stop_words, lemmatizer = load_nltk_resources()
 
 # ==========================================
 # 3. TEXT PREPROCESSING
-# Same approach as your notebook
 # ==========================================
 
 def clean_text(text):
@@ -77,14 +76,14 @@ def clean_text(text):
 
 
 # ==========================================
-# 4. LOAD TRAINED RNN MODEL
+# 4. LOAD TRAINED GRU MODEL
 # ==========================================
 
 @st.cache_resource
-def load_rnn_model():
+def load_gru_model():
 
     model = load_model(
-        "RNN_model.keras",
+        "GRU_model.keras",
         compile=False
     )
 
@@ -96,11 +95,11 @@ def load_rnn_model():
 
 try:
 
-    model, tokenizer = load_rnn_model()
+    model, tokenizer = load_gru_model()
 
 except Exception as e:
 
-    st.error(f"Model loading error: {e}")
+    st.error(f"GRU Model Loading Error: {e}")
     st.stop()
 
 
@@ -110,32 +109,31 @@ except Exception as e:
 
 def predict_news(news):
 
-    # Text preprocessing
     cleaned_text = clean_text(news)
 
     if not cleaned_text.strip():
         raise ValueError("Please enter meaningful news text.")
 
-    # Convert text into sequences
     sequence = tokenizer.texts_to_sequences(
         [cleaned_text]
     )
 
-    # Padding (same maxlen as notebook)
     padded_sequence = pad_sequences(
         sequence,
-        maxlen=100
+        maxlen=500,
+        padding="post",
+        truncating="post"
     )
 
-    # Predict using trained RNN
     prediction = model.predict(
         padded_sequence,
         verbose=0
     )
 
-    probability = float(np.asarray(prediction).reshape(-1)[0])
+    probability = float(
+        np.asarray(prediction).reshape(-1)[0]
+    )
 
-    # Classification
     if probability >= 0.5:
 
         result = "Real News"
@@ -153,14 +151,14 @@ def predict_news(news):
 # 6. APPLICATION TITLE
 # ==========================================
 
-st.title("📰 Fake News Detection System")
+st.title("📰 Real and Fake News Classification")
 
 st.markdown(
     """
     ### NLP and Deep Learning Project
 
-    This application uses a trained **Simple RNN model**
-    to classify news articles into Fake News or Real News.
+    This application uses a trained **GRU (Gated Recurrent Unit)**
+    model to classify news articles into Fake News or Real News.
     """
 )
 
@@ -175,21 +173,23 @@ st.sidebar.title("About Project")
 
 st.sidebar.write(
     """
-    **Model:** Simple RNN
+    **Model:** GRU
 
     **Embedding:** 100 Dimensions
 
-    **RNN Units:** 128
+    **GRU Units:** 128 and 64
 
     **Optimizer:** Adam
 
     **Loss:** Binary Crossentropy
 
     **Output:** Sigmoid
+
+    **Reported Accuracy:** 99%
     """
 )
 
-st.sidebar.success("Trained RNN model loaded")
+st.sidebar.success("GRU model loaded successfully")
 
 
 # ==========================================
@@ -220,13 +220,15 @@ if st.button("🔍 Predict News", use_container_width=True):
 
     if not news.strip():
 
-        st.warning("Please enter a news headline or article.")
+        st.warning(
+            "Please enter a news headline or article."
+        )
 
     else:
 
         try:
 
-            with st.spinner("Analyzing news using Simple RNN..."):
+            with st.spinner("Analyzing news using GRU..."):
 
                 result, confidence = predict_news(news)
 
@@ -252,7 +254,7 @@ if st.button("🔍 Predict News", use_container_width=True):
             )
 
             st.info(
-                "Prediction generated using your trained Simple RNN model."
+                "Prediction generated using your trained GRU model."
             )
 
         except Exception as e:
@@ -271,8 +273,10 @@ st.markdown(
     **Developed using:**
 
     Python | NLP | NLTK | TensorFlow |
-    Simple RNN | Streamlit
+    GRU | Streamlit
 
-    **Project:** Fake News Detection
+    **Project:** Real and Fake News Classification
+
+    **Deep Learning Model:** GRU
     """
 )
