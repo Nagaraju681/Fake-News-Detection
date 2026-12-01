@@ -4,7 +4,7 @@
 
 Fake News Detection is an NLP and Deep Learning project that classifies news articles as **Fake News** or **Real News**.
 
-This project uses different word embedding techniques and deep learning models to understand textual information and identify potentially misleading news articles.
+This project uses different word embedding techniques and deep learning architectures to understand textual information and identify potentially misleading news articles.
 
 ## 🌐 Live Demo
 
@@ -21,7 +21,8 @@ Enter a news headline and news article to predict whether the news is Fake or Re
 - Convert text into numerical representations using word embeddings.
 - Train and compare different deep learning models.
 - Evaluate model performance.
-- Deploy the best-performing model using Streamlit.
+- Select the best-performing model.
+- Deploy the trained model using Streamlit.
 
 ## 🛠️ Technologies Used
 
@@ -37,21 +38,30 @@ Enter a news headline and news article to predict whether the news is Fake or Re
 
 ## 📚 Models Implemented
 
-The following approaches were implemented and evaluated:
+The following word embedding techniques and deep learning architectures were explored and implemented.
+
+### Word Embedding Techniques
 
 1. **Word2Vec – CBOW**
 2. **Word2Vec – Skip-gram**
 3. **GloVe**
 4. **FastText**
-5. **Simple Recurrent Neural Network (RNN)**
+
+### Deep Learning Models
+
+1. **Simple Recurrent Neural Network (RNN)**
+2. **Long Short-Term Memory (LSTM)**
+3. **Gated Recurrent Unit (GRU)**
 
 ## 🏆 Best Performing Model
 
-**Simple RNN (Recurrent Neural Network)**
+**Gated Recurrent Unit (GRU)**
 
-The Simple RNN model was selected for deployment based on the performance evaluation conducted during experimentation.
+The GRU model was selected as the best-performing model based on the performance evaluation conducted during experimentation.
 
-The trained RNN model is used in the Streamlit application to classify news articles.
+GRU is a type of Recurrent Neural Network architecture that uses gating mechanisms to capture sequential information and learn dependencies in text data.
+
+The trained GRU model is integrated into the Streamlit application to classify news articles as Fake or Real.
 
 ## 🔄 Project Workflow
 
@@ -61,11 +71,12 @@ The trained RNN model is used in the Streamlit application to classify news arti
 4. Stopword removal
 5. Lemmatization
 6. Word embedding generation
-7. Model training
+7. Training different deep learning models
 8. Model evaluation and comparison
-9. Saving the trained RNN model and tokenizer
-10. Streamlit application development
-11. Application deployment
+9. Selecting the best-performing GRU model
+10. Saving the trained GRU model and tokenizer
+11. Streamlit application development
+12. Application deployment
 
 ## 📂 Project Structure
 
@@ -73,10 +84,11 @@ The trained RNN model is used in the Streamlit application to classify news arti
 Fake-News-Detection/
 │
 ├── app.py
-├── RNN_model.keras
+├── GRU_model.keras
 ├── tokenizer.pkl
 ├── requirements.txt
 ├── README.md
+├── .gitattributes
 └── .gitignore
 ```
 
@@ -113,18 +125,19 @@ The application will open in your default web browser.
 - Enter a news headline.
 - Enter a news article.
 - Predict whether the news is Fake or Real.
-- Get predictions using the trained Simple RNN model.
+- Get predictions using the trained GRU model.
 - User-friendly Streamlit interface.
 
 ## 📁 Saved Model Files
 
 | File Name | Description |
 |---|---|
-| `RNN_model.keras` | Trained Simple RNN model |
+| `GRU_model.keras` | Trained GRU deep learning model |
 | `tokenizer.pkl` | Saved text tokenizer |
 | `app.py` | Streamlit application |
 | `requirements.txt` | Required Python libraries |
 | `README.md` | Project documentation |
+| `.gitattributes` | Git LFS tracking configuration |
 
 ## 🌍 Deployment
 
